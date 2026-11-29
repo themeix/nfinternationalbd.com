@@ -1,0 +1,141 @@
+---
+import { url } from '../utils/url';
+import Logo from './Logo.astro';
+import { COMPANY } from '../data/company';
+import { MapPin, Phone, Mail, Clock, ArrowUpRight } from '@lucide/astro';
+
+const year = new Date().getFullYear();
+
+const quickLinks = [
+  { label: 'Home', href: url('/') },
+  { label: 'About Us', href: url('/about/') },
+  { label: 'Our Services', href: url('/services/') },
+  { label: 'Our Products', href: url('/products/') },
+  { label: 'Leadership Team', href: url('/team/') },
+  { label: 'Contact & RFQ', href: url('/contact/') },
+];
+
+const serviceLinks = [
+  { label: 'Garment Manufacturing', href: url('/services/garment-manufacturing/') },
+  { label: 'Fabric & Trim Sourcing', href: url('/services/fabric-trim-sourcing/') },
+  { label: 'Design & Tech Packs', href: url('/services/design-development/') },
+  { label: 'Quality & AQL Inspection', href: url('/services/quality-inspection/') },
+  { label: 'Sampling & Prototyping', href: url('/services/sampling-prototyping/') },
+  { label: 'Global Export & Logistics', href: url('/services/logistics-export/') },
+];
+---
+
+<footer class="bg-brand-dark text-white/80 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-5">
+        <Logo dark={true} />
+        <p class="text-sm leading-relaxed text-white/70">
+          {COMPANY.aboutSummary}
+        </p>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/5 border border-white/10 text-xs text-brand-amber font-medium">
+          "{COMPANY.slogan}"
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="lg:col-span-2">
+        <h3 class="font-display text-white text-lg mb-5">Company</h3>
+        <ul class="space-y-3 text-sm">
+          {
+            quickLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-brand-amber transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-amber/70" />
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-3">
+        <h3 class="font-display text-white text-lg mb-5">Buying House Services</h3>
+        <ul class="space-y-3 text-sm">
+          {
+            serviceLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-brand-amber transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-amber/70" />
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Direct Buyer Desk -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="font-display text-white text-lg mb-5">Buyer Inquiry Desk</h3>
+        <ul class="space-y-3.5 text-sm">
+          <li class="flex items-start gap-3">
+            <MapPin class="w-4 h-4 text-brand-amber shrink-0 mt-1" />
+            <span>{COMPANY.address}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Phone class="w-4 h-4 text-brand-amber shrink-0 mt-1" />
+            <div class="flex flex-col gap-1">
+              <a
+                href={COMPANY.whatsappPrimary}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-brand-amber transition-colors"
+              >
+                {COMPANY.phones[0].display} (WhatsApp)
+              </a>
+              <a
+                href={COMPANY.whatsappSecondary}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-brand-amber transition-colors"
+              >
+                {COMPANY.phones[1].display} (WhatsApp)
+              </a>
+            </div>
+          </li>
+          <li class="flex items-center gap-3">
+            <Mail class="w-4 h-4 text-brand-amber shrink-0" />
+            <a href={`mailto:${COMPANY.email}`} class="hover:text-brand-amber transition-colors">
+              {COMPANY.email}
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Clock class="w-4 h-4 text-brand-amber shrink-0" />
+            <span>{COMPANY.workingHours}</span>
+          </li>
+        </ul>
+
+        <a
+          href={url('/contact/#rfq-form')}
+          class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-xs uppercase tracking-wider px-4 py-2.5 rounded-sm transition-colors mt-2"
+        >
+          Start an Order Inquiry
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-white/10 bg-black/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+      <p>&copy; {year} {COMPANY.name}. All rights reserved. {COMPANY.commitment}.</p>
+      <p>Apparel Buying House &amp; Garment Manufacturer — Dhaka, Bangladesh</p>
+    </div>
+  </div>
+</footer>

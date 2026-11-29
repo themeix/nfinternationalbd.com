@@ -1,0 +1,325 @@
+---
+import { url } from '../../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+import { Image } from 'astro:assets';
+import { PRODUCTS, type ProductItem } from '../../data/products';
+import { COMPANY } from '../../data/company';
+import {
+  CheckCircle2,
+  Phone,
+  Mail,
+  MessageCircle,
+  ArrowLeft,
+  ArrowRight,
+  Package,
+  Clock,
+  ShieldCheck,
+  MapPin,
+} from '@lucide/astro';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product, index) => ({
+    params: { slug: product.slug },
+    props: {
+      product,
+      prevProduct: PRODUCTS[(index - 1 + PRODUCTS.length) % PRODUCTS.length],
+      nextProduct: PRODUCTS[(index + 1) % PRODUCTS.length],
+    },
+  }));
+}
+
+interface Props {
+  product: ProductItem;
+  prevProduct: ProductItem;
+  nextProduct: ProductItem;
+}
+
+const { product, prevProduct, nextProduct } = Astro.props;
+const whatsappMsg = encodeURIComponent(
+  `Hello NF International, I am interested in "${product.name}" (SKU: ${product.sku}, FOB Guide: ${product.fobRange}). Please share sample & bulk quotation details.`
+);
+---
+
+<BaseLayout
+  title={`${product.name} (${product.sku}) | NF International Export Catalog`}
+  description={`${product.name} — ${product.fobRange}, MOQ ${product.moq}. ${product.summary}`}
+>
+  <PageHeader
+    title={product.name}
+    subtitle={`${product.category} • ${product.subCategory} • SKU: ${product.sku}`}
+    breadcrumb={`Products / ${product.name}`}
+  />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Split: Multi-Image Gallery + Buyer Pricing & Specs -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left: Gallery -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-sm overflow-hidden border border-brand-border bg-brand-surface aspect-[4/3] relative">
+            <img
+              id="main-product-img"
+              src={product.images[0].src.src}
+              alt={product.images[0].alt}
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 bg-brand-amber text-brand-charcoal text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-sm">
+              {product.category}
+            </span>
+          </div>
+
+          {
+            product.images.length > 1 && (
+              <div class="grid grid-cols-4 gap-3">
+                {product.images.map((img, idx) => (
+                  <button
+                    type="button"
+                    class:list={[
+                      'thumb-btn rounded-sm overflow-hidden border-2 aspect-square bg-brand-surface cursor-pointer transition-all',
+                      idx === 0 ? 'border-brand-amber' : 'border-brand-border hover:border-brand-amber/60',
+                    ]}
+                    data-src={img.src.src}
+                    data-alt={img.alt}
+                    aria-label={`View image ${idx + 1} of ${product.name}`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      class="w-full h-full object-cover"
+                      widths={[200, 320]}
+                    />
+                  </button>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <!-- Right: Buyer Pricing, MOQ, Specs & Direct Contact -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="border border-brand-border rounded-sm p-6 bg-brand-surface/60 space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-brand-border pb-4">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-brand-muted">
+                  SKU: {product.sku}
+                </span>
+                <p class="font-display text-3xl text-brand-charcoal mt-1">{product.fobRange}</p>
+                <p class="text-xs text-brand-text mt-0.5">
+                  Indicative FOB Chattogram / Dhaka pricing (varies by fabric &amp; wash)
+                </p>
+              </div>
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-1 rounded-sm shrink-0">
+                Export Ready
+              </span>
+            </div>
+
+            <!-- Volume Price Tiers -->
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-2.5">
+                Volume FOB Price Tiers
+              </h2>
+              <div class="grid grid-cols-3 gap-2">
+                {
+                  product.priceTiers.map((tier) => (
+                    <div class="bg-white border border-brand-border rounded-sm p-3 text-center">
+                      <span class="block text-[11px] text-brand-muted">{tier.qty}</span>
+                      <span class="block font-display text-base text-brand-charcoal mt-1">
+                        {tier.price}
+                      </span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Key Spec Table -->
+            <dl class="divide-y divide-brand-border text-xs">
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-brand-muted font-medium">Minimum Order (MOQ)</dt>
+                <dd class="text-brand-charcoal font-semibold text-right">{product.moq}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-brand-muted font-medium">Fabric Composition</dt>
+                <dd class="text-brand-charcoal font-semibold text-right">{product.fabricSpec}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-brand-muted font-medium">Fabric Weight</dt>
+                <dd class="text-brand-charcoal font-semibold text-right">{product.gsm}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-brand-muted font-medium">Size Curve</dt>
+                <dd class="text-brand-charcoal font-semibold text-right">{product.sizeRange}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-brand-muted font-medium">Wash / Finish</dt>
+                <dd class="text-brand-charcoal font-semibold text-right">{product.washOptions}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-brand-muted font-medium">Sample / Bulk Lead Time</dt>
+                <dd class="text-brand-charcoal font-semibold text-right">
+                  {product.sampleLeadTime} / {product.bulkLeadTime}
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Instant Buyer Actions -->
+            <div class="space-y-2.5 pt-2">
+              <a
+                href={`https://wa.me/${COMPANY.phones[0].raw}?text=${whatsappMsg}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm py-3.5 rounded-sm transition-colors"
+              >
+                <MessageCircle class="w-4 h-4" />
+                Inquire on WhatsApp ({COMPANY.phones[0].display})
+              </a>
+              <a
+                href="#product-rfq"
+                class="w-full inline-flex items-center justify-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm py-3.5 rounded-sm transition-colors"
+              >
+                Request Custom Quote / Sample
+              </a>
+            </div>
+          </div>
+
+          <!-- Direct Contact Box -->
+          <div class="bg-brand-charcoal text-white rounded-sm p-5 space-y-2.5 text-xs">
+            <p class="font-display text-base text-brand-amber">Direct Merchandising Contact</p>
+            <p class="flex items-center gap-2 text-white/85">
+              <Phone class="w-3.5 h-3.5 text-brand-amber shrink-0" />
+              {COMPANY.phones[0].display} / {COMPANY.phones[1].display}
+            </p>
+            <p class="flex items-center gap-2 text-white/85">
+              <Mail class="w-3.5 h-3.5 text-brand-amber shrink-0" />
+              <a href={`mailto:${COMPANY.email}`} class="hover:text-brand-amber">{COMPANY.email}</a>
+            </p>
+            <p class="flex items-start gap-2 text-white/75">
+              <MapPin class="w-3.5 h-3.5 text-brand-amber shrink-0 mt-0.5" />
+              {COMPANY.address}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extice-Style Project Description / Challenges / Solution -->
+      <div class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 pt-12 border-t border-brand-border">
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <h2 class="font-display text-3xl text-brand-charcoal mb-3">Product Description</h2>
+            <p class="text-brand-text leading-relaxed">{product.description}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-brand-surface border border-brand-border rounded-sm p-6">
+              <h3 class="font-display text-xl text-brand-charcoal mb-2">Production Challenges</h3>
+              <p class="text-sm text-brand-text leading-relaxed">{product.challenges}</p>
+            </div>
+            <div class="bg-brand-surface border border-brand-border rounded-sm p-6">
+              <h3 class="font-display text-xl text-brand-charcoal mb-2">NF International Solution</h3>
+              <p class="text-sm text-brand-text leading-relaxed">{product.solution}</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl text-brand-charcoal mb-4">Quality &amp; Export Highlights</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {
+                product.highlights.map((h) => (
+                  <div class="flex items-start gap-2.5 text-sm text-brand-charcoal">
+                    <CheckCircle2 class="w-4 h-4 text-brand-amber shrink-0 mt-1" />
+                    <span>{h}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Export Assurances -->
+          <div class="grid grid-cols-3 gap-4 pt-4">
+            <div class="border border-brand-border rounded-sm p-4 text-center">
+              <Package class="w-5 h-5 text-brand-amber mx-auto mb-1.5" />
+              <p class="text-xs font-semibold text-brand-charcoal">Custom Packaging</p>
+              <p class="text-[11px] text-brand-muted mt-0.5">Polybag &amp; export cartons</p>
+            </div>
+            <div class="border border-brand-border rounded-sm p-4 text-center">
+              <ShieldCheck class="w-5 h-5 text-brand-amber mx-auto mb-1.5" />
+              <p class="text-xs font-semibold text-brand-charcoal">AQL 2.5 Audit</p>
+              <p class="text-[11px] text-brand-muted mt-0.5">100% pre-shipment check</p>
+            </div>
+            <div class="border border-brand-border rounded-sm p-4 text-center">
+              <Clock class="w-5 h-5 text-brand-amber mx-auto mb-1.5" />
+              <p class="text-xs font-semibold text-brand-charcoal">Fast Sampling</p>
+              <p class="text-[11px] text-brand-muted mt-0.5">{product.sampleLeadTime} dispatch</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Buyer RFQ Form for this specific product -->
+        <div id="product-rfq" class="lg:col-span-5">
+          <div class="mb-4">
+            <span class="section-kicker">Buyer Inquiry</span>
+            <h2 class="font-display text-2xl text-brand-charcoal mt-1">
+              Request Sample or Bulk Quote for {product.sku}
+            </h2>
+          </div>
+          <InquiryForm productName={product.name} productSku={product.sku} compact={true} />
+        </div>
+      </div>
+
+      <!-- Post Navigation (Previous / Next Product) -->
+      <nav
+        class="mt-16 pt-8 border-t border-brand-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+        aria-label="Product navigation"
+      >
+        <a
+          href={url(`/products/${prevProduct.slug}/`)}
+          class="group flex items-center gap-3 p-4 border border-brand-border rounded-sm hover:border-brand-amber transition-colors"
+        >
+          <ArrowLeft class="w-4 h-4 text-brand-amber shrink-0" />
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-brand-muted">Previous Product</span>
+            <span class="font-display text-base text-brand-charcoal group-hover:text-brand-amber-hover">
+              {prevProduct.name}
+            </span>
+          </div>
+        </a>
+
+        <a
+          href={url(`/products/${nextProduct.slug}/`)}
+          class="group flex items-center justify-end gap-3 p-4 border border-brand-border rounded-sm hover:border-brand-amber transition-colors text-right"
+        >
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-brand-muted">Next Product</span>
+            <span class="font-display text-base text-brand-charcoal group-hover:text-brand-amber-hover">
+              {nextProduct.name}
+            </span>
+          </div>
+          <ArrowRight class="w-4 h-4 text-brand-amber shrink-0" />
+        </a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const mainImg = document.getElementById('main-product-img') as HTMLImageElement | null;
+  const thumbBtns = document.querySelectorAll('.thumb-btn');
+
+  thumbBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = btn as HTMLElement;
+      if (mainImg && el.dataset.src) {
+        mainImg.src = el.dataset.src;
+        if (el.dataset.alt) mainImg.alt = el.dataset.alt;
+      }
+      thumbBtns.forEach((b) => {
+        b.classList.remove('border-brand-amber');
+        b.classList.add('border-brand-border');
+      });
+      el.classList.remove('border-brand-border');
+      el.classList.add('border-brand-amber');
+    });
+  });
+</script>

@@ -1,0 +1,203 @@
+---
+import { COMPANY } from '../data/company';
+import { Send, MessageCircle, CheckCircle2 } from '@lucide/astro';
+
+interface Props {
+  productName?: string;
+  productSku?: string;
+  compact?: boolean;
+}
+
+const { productName = '', productSku = '', compact = false } = Astro.props;
+const formId = productSku ? `rfq-form-${productSku}` : 'rfq-form-main';
+---
+
+<form
+  id={formId}
+  class="rfq-form bg-white border border-brand-border rounded-sm p-6 sm:p-8 shadow-xs space-y-5"
+  data-product-name={productName}
+  data-product-sku={productSku}
+  data-whatsapp={COMPANY.phones[0].raw}
+  data-email={COMPANY.email}
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        Full Name *
+      </label>
+      <input
+        type="text"
+        name="name"
+        required
+        placeholder="e.g. Marcus Lindqvist"
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        Company / Brand Name *
+      </label>
+      <input
+        type="text"
+        name="company"
+        required
+        placeholder="e.g. Nordik Retail Group"
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        Business Email *
+      </label>
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder="buyer@company.com"
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        WhatsApp / Phone *
+      </label>
+      <input
+        type="tel"
+        name="phone"
+        required
+        placeholder="+46 70 123 4567"
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        Product / Category *
+      </label>
+      <input
+        type="text"
+        name="product"
+        required
+        value={productName ? `${productName} (${productSku})` : ''}
+        placeholder="Denim, Cargo, Knitwear..."
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        Estimated Qty (pcs) *
+      </label>
+      <input
+        type="text"
+        name="quantity"
+        required
+        placeholder="e.g. 1,500 pcs"
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+        Target FOB / Country
+      </label>
+      <input
+        type="text"
+        name="destination"
+        placeholder="e.g. $6.50 / Germany"
+        class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-1.5">
+      Specifications / Tech Pack Notes
+    </label>
+    <textarea
+      name="message"
+      rows={compact ? 3 : 4}
+      placeholder="Share fabric weight (GSM), wash preference, size curve, or target delivery window..."
+      class="w-full px-3.5 py-2.5 text-sm border border-brand-border rounded-sm focus:outline-none focus:border-brand-amber bg-brand-surface/50"
+    ></textarea>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-3 pt-1">
+    <button
+      type="submit"
+      data-action="whatsapp"
+      class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors cursor-pointer"
+    >
+      <MessageCircle class="w-4 h-4" />
+      Send Inquiry via WhatsApp
+    </button>
+    <button
+      type="button"
+      data-action="email"
+      class="rfq-email-btn inline-flex items-center justify-center gap-2 bg-brand-charcoal hover:bg-black text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors cursor-pointer"
+    >
+      <Send class="w-4 h-4" />
+      Send via Email
+    </button>
+  </div>
+
+  <div class="rfq-status hidden p-4 rounded-sm bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-2.5">
+    <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+    <div>
+      <p class="font-semibold">Inquiry prepared for NF International!</p>
+      <p class="text-xs text-emerald-800 mt-0.5">
+        Your RFQ details have been opened in your selected channel. You can also reach us directly at
+        <a href={`mailto:${COMPANY.email}`} class="underline font-medium">{COMPANY.email}</a> or
+        <span class="font-medium">{COMPANY.phones[0].display}</span>.
+      </p>
+    </div>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll('.rfq-form').forEach((formEl) => {
+    const form = formEl as HTMLFormElement;
+    const statusBox = form.querySelector('.rfq-status');
+    const emailBtn = form.querySelector('.rfq-email-btn');
+    const waNumber = form.dataset.whatsapp || '8801978553928';
+    const targetEmail = form.dataset.email || 'nrfi72@gmail.com';
+
+    function buildPayload() {
+      const fd = new FormData(form);
+      const lines = [
+        `*New Buyer Inquiry — NF International*`,
+        `Name: ${fd.get('name') || ''}`,
+        `Company: ${fd.get('company') || ''}`,
+        `Email: ${fd.get('email') || ''}`,
+        `Phone/WhatsApp: ${fd.get('phone') || ''}`,
+        `Product: ${fd.get('product') || ''}`,
+        `Quantity: ${fd.get('quantity') || ''}`,
+        `Target FOB / Destination: ${fd.get('destination') || 'N/A'}`,
+        `Notes: ${fd.get('message') || 'N/A'}`,
+      ];
+      return lines.join('\n');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const text = encodeURIComponent(buildPayload());
+      window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank', 'noopener');
+      statusBox?.classList.remove('hidden');
+    });
+
+    emailBtn?.addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const subject = encodeURIComponent(
+        `Buyer Inquiry: ${fd.get('product') || 'Garment Sourcing'} (${fd.get('company') || 'Buyer'})`
+      );
+      const body = encodeURIComponent(buildPayload().replace(/\*/g, ''));
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      statusBox?.classList.remove('hidden');
+    });
+  });
+</script>

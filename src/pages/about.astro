@@ -1,0 +1,159 @@
+---
+import { url } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+import { COMPANY, TEAM_MEMBERS } from '../data/company';
+import { CheckCircle2, ShieldCheck, ArrowUpRight } from '@lucide/astro';
+
+import aboutHeroImg from '../assets/products/ladies-indigo-denim-shirt.jpg';
+import aboutDetailImg from '../assets/products/mens-chino-trousers-lineup.jpg';
+---
+
+<BaseLayout
+  title="About Us | NF International — Textile Buying House Bangladesh"
+  description="Learn about NF International, a Dhaka-based garment manufacturer and textile buying house committed to Quality, On-Time Delivery, and Competitive Pricing."
+>
+  <PageHeader
+    title="About NF International"
+    subtitle="Your Trusted Garment Manufacturing & Textile Buying House Partner in Bangladesh — Fashion for a Better Tomorrow."
+    breadcrumb="About Us"
+  />
+
+  <!-- Story & Overview -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="section-kicker">Who We Are</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal leading-tight">
+            The Best Solution for Global Apparel Brands &amp; Importers
+          </h2>
+          <p class="text-brand-text leading-relaxed">
+            {COMPANY.aboutSummary}
+          </p>
+          <p class="text-brand-text leading-relaxed">
+            Headquartered in Uttara, Dhaka—the nerve center of Bangladesh’s Ready-Made Garment (RMG) export ecosystem—we bridge international buyers with specialized woven, denim, knitwear, and outerwear production units. Whether you need 300 pieces per colorway for a capsule drop or 50,000+ units for seasonal retail distribution, our team manages every milestone with transparency.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            {
+              COMPANY.whyChooseUs.map((item) => (
+                <div class="flex items-center gap-2.5 text-sm font-medium text-brand-charcoal">
+                  <CheckCircle2 class="w-4 h-4 text-brand-amber shrink-0" />
+                  {item.title}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="rounded-sm overflow-hidden border border-brand-border aspect-[3/4]">
+            <Image
+              src={aboutHeroImg}
+              alt="Indigo denim shirt craftsmanship at NF International"
+              class="w-full h-full object-cover"
+              widths={[400, 700]}
+            />
+          </div>
+          <div class="rounded-sm overflow-hidden border border-brand-border aspect-[3/4] mt-8">
+            <Image
+              src={aboutDetailImg}
+              alt="Men's tailored trousers and shirts ready for export"
+              class="w-full h-full object-cover"
+              widths={[400, 700]}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Process (Extice About-Us-1 Inspired) -->
+  <section class="py-20 bg-brand-surface border-y border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="section-kicker">Our Methodology</span>
+        <h2 class="font-display text-3xl sm:text-4xl text-brand-charcoal mt-2">
+          Textiles Process for Exceptional Results
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          COMPANY.processSteps.map((step) => (
+            <div class="bg-white border border-brand-border rounded-sm p-6">
+              <span class="font-display text-3xl text-brand-amber">{step.step}.</span>
+              <h3 class="font-display text-xl text-brand-charcoal mt-2">{step.title}</h3>
+              <p class="text-sm text-brand-text mt-2.5 leading-relaxed">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance & Quality Standards -->
+  <section class="py-16 bg-brand-charcoal text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <span class="section-kicker">Compliance &amp; QA</span>
+          <h2 class="font-display text-3xl text-white mt-2">
+            Export-Ready Quality &amp; Ethical Factory Standards
+          </h2>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
+          {
+            COMPANY.certifications.map((cert) => (
+              <div class="bg-white/5 border border-white/10 rounded-sm p-4">
+                <ShieldCheck class="w-5 h-5 text-brand-amber mb-2" />
+                <p class="font-display text-base text-white">{cert.code}</p>
+                <p class="text-xs text-white/70 mt-0.5">{cert.name}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Snapshot -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="section-kicker">Leadership</span>
+          <h2 class="font-display text-3xl sm:text-4xl text-brand-charcoal mt-2">
+            Meet With Our Honest Leadership
+          </h2>
+        </div>
+        <a
+          href={url('/team/')}
+          class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-5 py-2.5 rounded-sm transition-colors"
+        >
+          Full Team Directory
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          TEAM_MEMBERS.slice(0, 3).map((m) => (
+            <div class="border border-brand-border rounded-sm p-6 bg-brand-surface/50">
+              <div class="w-12 h-12 rounded-sm bg-brand-charcoal text-brand-amber font-display text-lg flex items-center justify-center mb-4">
+                {m.initials}
+              </div>
+              <h3 class="font-display text-xl text-brand-charcoal">{m.name}</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-amber-hover mt-0.5">
+                {m.role}
+              </p>
+              <p class="text-sm text-brand-text mt-3 leading-relaxed">{m.bio}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

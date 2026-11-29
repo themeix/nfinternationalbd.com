@@ -1,0 +1,154 @@
+---
+import { url } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { COMPANY } from '../data/company';
+import { Phone, Mail, MapPin, Clock, MessageCircle } from '@lucide/astro';
+---
+
+<BaseLayout
+  title="Contact Us & Buyer Inquiry | NF International Bangladesh"
+  description="Contact NF International at 226/1, Uttar Khan, Uttara, Dhaka – 1230, Bangladesh. WhatsApp +880 1978-553928 / +880 1799-553928 or email nrfi72@gmail.com for apparel RFQ."
+>
+  <PageHeader
+    title="Contact Us & Buyer Inquiry"
+    subtitle="Connect directly with our Dhaka merchandising and export desk for FOB quotes, sampling, and factory sourcing."
+    breadcrumb="Contact"
+  />
+
+  <!-- 4 Info Cards (Extice Contact Style) -->
+  <section class="py-16 bg-brand-surface border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white border border-brand-border rounded-sm p-6">
+          <div class="w-11 h-11 rounded-sm bg-brand-amber/15 text-brand-amber-hover flex items-center justify-center mb-4">
+            <Phone class="w-5 h-5" />
+          </div>
+          <h2 class="font-display text-lg text-brand-charcoal">Hotline &amp; WhatsApp</h2>
+          <div class="mt-2 space-y-1 text-sm">
+            <a
+              href={COMPANY.whatsappPrimary}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-brand-text hover:text-brand-amber-hover font-medium"
+            >
+              {COMPANY.phones[0].display}
+            </a>
+            <a
+              href={COMPANY.whatsappSecondary}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-brand-text hover:text-brand-amber-hover font-medium"
+            >
+              {COMPANY.phones[1].display}
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-brand-border rounded-sm p-6">
+          <div class="w-11 h-11 rounded-sm bg-brand-amber/15 text-brand-amber-hover flex items-center justify-center mb-4">
+            <Mail class="w-5 h-5" />
+          </div>
+          <h2 class="font-display text-lg text-brand-charcoal">Support &amp; RFQ Email</h2>
+          <div class="mt-2 space-y-1 text-sm">
+            <a
+              href={`mailto:${COMPANY.email}`}
+              class="block text-brand-text hover:text-brand-amber-hover font-medium break-all"
+            >
+              {COMPANY.email}
+            </a>
+            <p class="text-xs text-brand-muted">24-hour buyer response</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-brand-border rounded-sm p-6">
+          <div class="w-11 h-11 rounded-sm bg-brand-amber/15 text-brand-amber-hover flex items-center justify-center mb-4">
+            <MapPin class="w-5 h-5" />
+          </div>
+          <h2 class="font-display text-lg text-brand-charcoal">Office Address</h2>
+          <p class="mt-2 text-sm text-brand-text leading-relaxed">
+            {COMPANY.address}
+          </p>
+        </div>
+
+        <div class="bg-white border border-brand-border rounded-sm p-6">
+          <div class="w-11 h-11 rounded-sm bg-brand-amber/15 text-brand-amber-hover flex items-center justify-center mb-4">
+            <Clock class="w-5 h-5" />
+          </div>
+          <h2 class="font-display text-lg text-brand-charcoal">Working Days</h2>
+          <p class="mt-2 text-sm text-brand-text">
+            {COMPANY.workingHours}
+          </p>
+          <p class="text-xs text-brand-muted mt-1">Friday: Closed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main RFQ Form + Direct Buyer Info -->
+  <section id="rfq-form" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="section-kicker">Get In Touch</span>
+          <h2 class="font-display text-3xl sm:text-4xl text-brand-charcoal leading-tight">
+            Contact Us &amp; Request a Garment Quote
+          </h2>
+          <p class="text-brand-text text-sm leading-relaxed">
+            Whether you are sourcing denim overshirts, men’s flannel shirts, cargo trousers, kids’ fleece sets, or custom private-label outerwear, share your target quantities and specifications. Our team will reply with FOB pricing, fabric options, and sample lead times.
+          </p>
+
+          <div class="bg-brand-charcoal text-white rounded-sm p-6 space-y-4">
+            <h3 class="font-display text-xl text-brand-amber">Direct WhatsApp Buyer Desk</h3>
+            <p class="text-xs text-white/75 leading-relaxed">
+              Need immediate answers on MOQ, fabric stock, or sample courier charges? Message our merchandisers directly on WhatsApp.
+            </p>
+            <div class="flex flex-col gap-2.5">
+              <a
+                href={COMPANY.whatsappPrimary}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm py-2.5 px-4 rounded-sm transition-colors"
+              >
+                <MessageCircle class="w-4 h-4" />
+                Chat on {COMPANY.phones[0].display}
+              </a>
+              <a
+                href={COMPANY.whatsappSecondary}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm py-2.5 px-4 rounded-sm transition-colors"
+              >
+                <MessageCircle class="w-4 h-4 text-[#25D366]" />
+                Chat on {COMPANY.phones[1].display}
+              </a>
+            </div>
+          </div>
+
+          <div class="border border-brand-border rounded-sm p-5 text-xs text-brand-text space-y-1.5">
+            <p class="font-semibold text-brand-charcoal uppercase tracking-wider">Port of Loading</p>
+            <p>{COMPANY.portOfLoading}</p>
+            <p class="font-semibold text-brand-charcoal uppercase tracking-wider pt-2">Accepted Terms</p>
+            <p>Irrevocable L/C at Sight &bull; Telegraphic Transfer (TT)</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <InquiryForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Map -->
+  <section class="border-t border-brand-border bg-brand-surface">
+    <iframe
+      title="NF International Office Location — Uttar Khan, Uttara, Dhaka"
+      src="https://www.google.com/maps?q=Uttar+Khan+Uttara+Dhaka+1230+Bangladesh&output=embed"
+      class="w-full h-80 md:h-96 border-0 grayscale contrast-110"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+</BaseLayout>

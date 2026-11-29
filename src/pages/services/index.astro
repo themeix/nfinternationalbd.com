@@ -1,0 +1,110 @@
+---
+import { url } from '../../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+import { SERVICES } from '../../data/services';
+import { COMPANY } from '../../data/company';
+import { ArrowUpRight, CheckCircle2, MessageCircle } from '@lucide/astro';
+---
+
+<BaseLayout
+  title="Our Services | NF International — Textile Buying House Bangladesh"
+  description="Explore NF International's full-package textile buying house services: Garment Manufacturing, Fabric & Trim Sourcing, Tech Packs, AQL Quality Inspection, Sampling & Global Export."
+>
+  <PageHeader
+    title="Our Buying House Services"
+    subtitle="Find the perfect apparel sourcing and manufacturing solution tailored to your brand's quality, price, and delivery targets."
+    breadcrumb="Services"
+  />
+
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="section-kicker">End-to-End Capabilities</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal mt-2">
+          Find the Perfect Material &amp; Production Partner
+        </h2>
+        <p class="text-brand-text mt-3 leading-relaxed">
+          Every service below is executed by our Dhaka merchandising, textile engineering, QA, and export teams to keep your supply chain predictable.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {
+          SERVICES.map((service) => (
+            <article class="group border border-brand-border rounded-sm overflow-hidden bg-white hover:border-brand-amber transition-all duration-300 flex flex-col">
+              <a href={url(`/services/${service.slug}/`)} class="block aspect-[16/10] overflow-hidden bg-brand-charcoal relative">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  widths={[400, 700]}
+                />
+                <span class="absolute top-3 left-3 bg-brand-charcoal/90 text-brand-amber font-display text-xs px-2.5 py-1 rounded-sm">
+                  {service.number}
+                </span>
+              </a>
+
+              <div class="p-6 flex-1 flex flex-col">
+                <h3 class="font-display text-2xl text-brand-charcoal group-hover:text-brand-amber-hover transition-colors">
+                  <a href={url(`/services/${service.slug}/`)}>{service.shortTitle}</a>
+                </h3>
+                <p class="text-sm text-brand-text mt-2.5 leading-relaxed flex-1">
+                  {service.summary}
+                </p>
+
+                <ul class="mt-4 pt-4 border-t border-brand-border space-y-1.5">
+                  {service.capabilities.slice(0, 2).map((cap) => (
+                    <li class="flex items-start gap-2 text-xs text-brand-text">
+                      <CheckCircle2 class="w-3.5 h-3.5 text-brand-amber shrink-0 mt-0.5" />
+                      <span>{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={url(`/services/${service.slug}/`)}
+                  class="mt-5 inline-flex items-center justify-center gap-2 bg-brand-surface hover:bg-brand-amber text-brand-charcoal font-semibold text-xs uppercase tracking-wider py-2.5 px-4 rounded-sm border border-brand-border transition-colors"
+                >
+                  Explore Service Details
+                  <ArrowUpRight class="w-4 h-4" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section class="py-14 bg-brand-charcoal text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="font-display text-3xl text-white">Need a Custom Buying House Program?</h2>
+        <p class="text-sm text-white/75 mt-1">
+          Talk directly with our Dhaka merchandising team about your seasonal apparel requirements.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={url('/contact/#rfq-form')}
+          class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-6 py-3 rounded-sm transition-colors"
+        >
+          Request a Quote
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+        <a
+          href={COMPANY.whatsappPrimary}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3 rounded-sm transition-colors"
+        >
+          <MessageCircle class="w-4 h-4 text-[#25D366]" />
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

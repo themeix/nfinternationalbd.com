@@ -1,0 +1,205 @@
+---
+import { url } from '../../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { Image } from 'astro:assets';
+import { SERVICES, type ServiceItem } from '../../data/services';
+import { COMPANY } from '../../data/company';
+import { CheckCircle2, Phone, Mail, MessageCircle, ArrowUpRight, ChevronDown } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  title={`${service.title} | NF International Services`}
+  description={service.summary}
+>
+  <PageHeader
+    title={service.title}
+    subtitle={service.tagline}
+    breadcrumb={`Services / ${service.shortTitle}`}
+  />
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Sidebar (Extice Service Details Style) -->
+        <aside class="lg:col-span-4 space-y-6 order-2 lg:order-1">
+          <!-- All Services List -->
+          <div class="bg-brand-surface border border-brand-border rounded-sm p-6">
+            <h2 class="font-display text-xl text-brand-charcoal mb-4">All Services</h2>
+            <nav class="space-y-2" aria-label="Services navigation">
+              {
+                SERVICES.map((s) => {
+                  const isCurrent = s.slug === service.slug;
+                  return (
+                    <a
+                      href={url(`/services/${s.slug}/`)}
+                      class:list={[
+                        'flex items-center justify-between px-4 py-3 rounded-sm text-sm font-medium transition-colors',
+                        isCurrent
+                          ? 'bg-brand-amber text-brand-charcoal font-semibold'
+                          : 'bg-white border border-brand-border text-brand-text hover:border-brand-amber hover:text-brand-charcoal',
+                      ]}
+                    >
+                      <span>{s.shortTitle}</span>
+                      <ArrowUpRight class="w-4 h-4 shrink-0" />
+                    </a>
+                  );
+                })
+              }
+            </nav>
+          </div>
+
+          <!-- Buyer Hotline Card -->
+          <div class="bg-brand-charcoal text-white rounded-sm p-7 space-y-4">
+            <span class="text-xs uppercase tracking-widest text-brand-amber font-semibold">
+              Direct Buyer Hotline
+            </span>
+            <h3 class="font-display text-2xl text-white">Need Help With This Service?</h3>
+            <p class="text-xs text-white/75 leading-relaxed">
+              Speak directly with our Uttara, Dhaka merchandising desk for FOB costing, MOQ, and sample timelines.
+            </p>
+            <div class="pt-2 space-y-2.5 text-sm">
+              <a
+                href={`tel:+${COMPANY.phones[0].raw}`}
+                class="flex items-center gap-2.5 text-brand-amber font-semibold hover:text-white transition-colors"
+              >
+                <Phone class="w-4 h-4" />
+                {COMPANY.phones[0].display}
+              </a>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                class="flex items-center gap-2.5 text-white/85 hover:text-brand-amber transition-colors"
+              >
+                <Mail class="w-4 h-4 text-brand-amber" />
+                {COMPANY.email}
+              </a>
+            </div>
+            <a
+              href={`${COMPANY.whatsappPrimary}?text=${encodeURIComponent(`Hello NF International, I would like to inquire about: ${service.title}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm py-3 rounded-sm transition-colors"
+            >
+              <MessageCircle class="w-4 h-4" />
+              WhatsApp Merchandising Desk
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-8 space-y-10 order-1 lg:order-2">
+          <div class="rounded-sm overflow-hidden border border-brand-border aspect-[16/9] bg-brand-surface">
+            <Image
+              src={service.image}
+              alt={service.title}
+              class="w-full h-full object-cover"
+              widths={[600, 1100]}
+            />
+          </div>
+
+          <div class="space-y-4">
+            <h2 class="font-display text-3xl text-brand-charcoal">Service Overview</h2>
+            <p class="text-brand-text leading-relaxed">{service.overview}</p>
+          </div>
+
+          <!-- Capabilities -->
+          <div class="bg-brand-surface border border-brand-border rounded-sm p-6 sm:p-8">
+            <h3 class="font-display text-2xl text-brand-charcoal mb-4">Core Capabilities</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {
+                service.capabilities.map((cap) => (
+                  <div class="flex items-start gap-2.5 text-sm text-brand-charcoal">
+                    <CheckCircle2 class="w-4 h-4 text-brand-amber shrink-0 mt-1" />
+                    <span>{cap}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Key Advantages -->
+          <div>
+            <h3 class="font-display text-2xl text-brand-charcoal mb-5">Why Buyers Partner With Us</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {
+                service.advantages.map((adv) => (
+                  <div class="border border-brand-border rounded-sm p-5 bg-white">
+                    <h4 class="font-display text-lg text-brand-charcoal">{adv.title}</h4>
+                    <p class="text-xs text-brand-text mt-2 leading-relaxed">{adv.detail}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Workflow -->
+          <div>
+            <h3 class="font-display text-2xl text-brand-charcoal mb-5">Execution Workflow</h3>
+            <ol class="space-y-3">
+              {
+                service.workflow.map((step, idx) => (
+                  <li class="flex items-start gap-4 p-4 border border-brand-border rounded-sm bg-white">
+                    <span class="w-8 h-8 rounded-sm bg-brand-amber text-brand-charcoal font-display text-sm flex items-center justify-center shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span class="text-sm text-brand-charcoal font-medium pt-1">{step}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div>
+            <h3 class="font-display text-2xl text-brand-charcoal mb-5">Frequently Asked Questions</h3>
+            <div class="space-y-3">
+              {
+                service.faqs.map((faq) => (
+                  <details class="group border border-brand-border rounded-sm bg-white">
+                    <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-display text-lg text-brand-charcoal list-none">
+                      <span>{faq.q}</span>
+                      <ChevronDown class="w-5 h-5 text-brand-amber shrink-0 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-brand-text leading-relaxed border-t border-brand-border pt-3">
+                      {faq.a}
+                    </div>
+                  </details>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Bottom CTA -->
+          <div class="bg-brand-amber/15 border border-brand-amber rounded-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-2xl text-brand-charcoal">Ready to Start Your Program?</h3>
+              <p class="text-sm text-brand-text mt-1">
+                Send your tech pack or inquiry for a 48-hour FOB quotation.
+              </p>
+            </div>
+            <a
+              href={url('/contact/#rfq-form')}
+              class="inline-flex items-center justify-center gap-2 bg-brand-charcoal hover:bg-black text-white font-semibold text-sm px-6 py-3 rounded-sm transition-colors shrink-0"
+            >
+              Request Quote
+              <ArrowUpRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

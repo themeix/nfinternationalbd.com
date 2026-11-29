@@ -1,0 +1,173 @@
+---
+import { url } from '../utils/url';
+import Logo from './Logo.astro';
+import { COMPANY } from '../data/company';
+import { Phone, Mail, MapPin, Menu, X, ArrowUpRight } from '@lucide/astro';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home', href: url('/') },
+  { label: 'About', href: url('/about/') },
+  { label: 'Services', href: url('/services/') },
+  { label: 'Products', href: url('/products/') },
+  { label: 'Team', href: url('/team/') },
+  { label: 'Contact', href: url('/contact/') },
+];
+
+function isActive(href: string) {
+  if (href === url('/')) return currentPath === url('/') || currentPath === url('/').replace(/\/$/, '');
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border">
+  <!-- Top Info Strip -->
+  <div class="bg-brand-charcoal text-white/85 text-xs hidden lg:block">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span class="inline-flex items-center gap-1.5">
+          <MapPin class="w-3.5 h-3.5 text-brand-amber shrink-0" />
+          {COMPANY.address}
+        </span>
+        <a
+          href={`mailto:${COMPANY.email}`}
+          class="inline-flex items-center gap-1.5 hover:text-brand-amber transition-colors"
+        >
+          <Mail class="w-3.5 h-3.5 text-brand-amber shrink-0" />
+          {COMPANY.email}
+        </a>
+      </div>
+      <div class="flex items-center gap-5">
+        <span class="text-white/60">Quality • On-Time Delivery • Competitive Price</span>
+        <a
+          href={COMPANY.whatsappPrimary}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-medium text-brand-amber hover:text-white transition-colors"
+        >
+          <Phone class="w-3.5 h-3.5 shrink-0" />
+          {COMPANY.phones[0].display}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Nav -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <Logo />
+
+    <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'text-sm font-medium transition-colors relative py-1',
+              isActive(link.href)
+                ? 'text-brand-charcoal after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-amber'
+                : 'text-brand-text hover:text-brand-charcoal',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden md:flex items-center gap-3">
+      <a
+        href={url('/contact/#rfq-form')}
+        class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-5 py-2.5 rounded-sm transition-all duration-200 shadow-xs"
+      >
+        Request Quote
+        <ArrowUpRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-open"
+      type="button"
+      class="md:hidden p-2 rounded-sm text-brand-charcoal hover:bg-brand-surface border border-brand-border"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+    >
+      <Menu class="w-5 h-5" />
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden fixed inset-0 z-50 bg-brand-dark/98 text-white flex flex-col p-6"
+  >
+    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+      <Logo dark={true} />
+      <button
+        id="mobile-menu-close"
+        type="button"
+        class="p-2 rounded-sm text-white hover:bg-white/10 border border-white/15"
+        aria-label="Close navigation menu"
+      >
+        <X class="w-5 h-5" />
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-2 py-8" aria-label="Mobile Navigation">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'text-lg font-display py-3 px-4 rounded-sm transition-colors',
+              isActive(link.href)
+                ? 'bg-brand-amber text-brand-charcoal'
+                : 'text-white/90 hover:bg-white/10',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="mt-auto border-t border-white/10 pt-6 space-y-3 text-sm text-white/80">
+      <p class="flex items-center gap-2">
+        <Phone class="w-4 h-4 text-brand-amber shrink-0" />
+        <a href={COMPANY.whatsappPrimary} target="_blank" rel="noopener noreferrer">
+          {COMPANY.phones[0].display} (WhatsApp)
+        </a>
+      </p>
+      <p class="flex items-center gap-2">
+        <Mail class="w-4 h-4 text-brand-amber shrink-0" />
+        <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+      </p>
+      <a
+        href={url('/contact/#rfq-form')}
+        class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-brand-amber text-brand-charcoal font-semibold py-3 rounded-sm"
+      >
+        Request Buyer Quote
+        <ArrowUpRight class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const menu = document.getElementById('mobile-menu');
+
+  openBtn?.addEventListener('click', () => {
+    menu?.classList.remove('hidden');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    menu?.classList.add('hidden');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  });
+</script>

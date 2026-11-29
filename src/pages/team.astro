@@ -1,0 +1,97 @@
+---
+import { url } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { COMPANY, TEAM_MEMBERS } from '../data/company';
+import { Award, Mail, MessageCircle, ArrowUpRight } from '@lucide/astro';
+---
+
+<BaseLayout
+  title="Our Team | NF International — Merchandising, QA & Export Leadership"
+  description="Meet the experienced merchandising, fabric sourcing, quality assurance, and export logistics leadership team at NF International in Dhaka, Bangladesh."
+>
+  <PageHeader
+    title="Our Leadership & Team"
+    subtitle="Experienced RMG merchandisers, textile engineers, and QA inspectors dedicated to your brand's success."
+    breadcrumb="Team"
+  />
+
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="section-kicker">Honest Leadership</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal mt-2">
+          Meet the Specialists Behind Every Shipment
+        </h2>
+        <p class="text-brand-text mt-3 leading-relaxed">
+          From initial costing and mill sourcing to inline floor audits and Chattogram vessel clearance, every NF International division is led by seasoned Bangladeshi apparel professionals.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {
+          TEAM_MEMBERS.map((member) => (
+            <article class="border border-brand-border rounded-sm bg-white p-7 hover:border-brand-amber transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-16 h-16 rounded-sm bg-brand-charcoal text-brand-amber font-display text-2xl flex items-center justify-center">
+                    {member.initials}
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-brand-surface border border-brand-border px-3 py-1 rounded-sm text-brand-charcoal">
+                    <Award class="w-3.5 h-3.5 text-brand-amber" />
+                    {member.experience}
+                  </span>
+                </div>
+
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-brand-muted">
+                  {member.department}
+                </span>
+                <h3 class="font-display text-2xl text-brand-charcoal mt-1">{member.name}</h3>
+                <p class="text-sm font-medium text-brand-amber-hover mt-0.5">{member.role}</p>
+                <p class="text-sm text-brand-text mt-4 leading-relaxed">{member.bio}</p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-brand-border flex items-center gap-4 text-xs font-medium">
+                <a
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Inquiry for ${member.name} (${member.department})`)}`}
+                  class="inline-flex items-center gap-1.5 text-brand-charcoal hover:text-brand-amber-hover"
+                >
+                  <Mail class="w-3.5 h-3.5" />
+                  Email Desk
+                </a>
+                <a
+                  href={COMPANY.whatsappPrimary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-brand-charcoal hover:text-brand-amber-hover"
+                >
+                  <MessageCircle class="w-3.5 h-3.5 text-[#25D366]" />
+                  WhatsApp
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-brand-surface border-t border-brand-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <h2 class="font-display text-3xl sm:text-4xl text-brand-charcoal">
+        Speak Directly With Our Merchandising Desk
+      </h2>
+      <p class="text-brand-text max-w-xl mx-auto text-sm leading-relaxed">
+        Need a quick FOB estimate, fabric swatch, or factory audit profile? Our team in Uttara, Dhaka is ready to assist.
+      </p>
+      <a
+        href={url('/contact/#rfq-form')}
+        class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-7 py-3.5 rounded-sm transition-colors"
+      >
+        Submit Buyer Inquiry
+        <ArrowUpRight class="w-4 h-4" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
