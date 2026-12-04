@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import ProductArchive from '../../../components/ProductArchive.astro';
+import { getCollection } from 'astro:content';
+import { PRODUCT_CATEGORIES, type ProductCategoryMeta } from '../../../data/categories';
+import { COMPANY } from '../../../data/company';
+
+export async function getStaticPaths() {
+  const allProducts = (await getCollection('products')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return PRODUCT_CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      products: allProducts.filter((p) => p.data.category === category.name),
+      allProducts,
+    },
+  }));
+}
+
+interface Props {
+  category: ProductCategoryMeta;
+  products: Awaited<ReturnType<typeof getCollection<'products'>>>;
+  allProducts: Awaited<ReturnType<typeof getCollection<'products'>>>;
+}
+
+const { category, products, allProducts } = Astro.props;
+---
+
+<BaseLayout
+  title={`${category.name} | ${COMPANY.name} Export Catalog`}
+  description={category.description}
+>
+  <PageHeader
+    title={category.name}
+    subtitle={category.description}
+    breadcrumb={`Products / ${category.name}`}
+  />
+
+  <ProductArchive
+    products={products}
+    allProducts={allProducts}
+    activeCategory={category.name}
+  />
+</BaseLayout>

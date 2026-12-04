@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
     "@lucide/astro": "^1.83.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.18.2",
