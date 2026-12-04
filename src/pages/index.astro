@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { COMPANY, TEAM_MEMBERS } from '../data/company';
 import { SERVICES } from '../data/services';
 import { PRODUCTS } from '../data/products';
+import { SITE } from '../data/site';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -23,13 +24,15 @@ import heroSecondary from '../assets/products/mens-flannel-shirt-red.jpg';
 import heroTertiary from '../assets/products/kids-cargo-olive.jpg';
 import aboutImg from '../assets/products/mens-tapered-jeans-front.jpg';
 
-const featuredProducts = PRODUCTS.slice(0, 6);
-const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
+const H = SITE.home;
+const badgeIcons = { ShieldCheck, Clock, Layers, Globe } as const;
+const featuredProducts = PRODUCTS.slice(0, SITE.home.products.featuredCount);
+const leadershipPreview = TEAM_MEMBERS.slice(0, SITE.home.leadership.previewCount);
 ---
 
 <BaseLayout
-  title="NF International | Bangladesh Textile Buying House & Garment Manufacturer"
-  description="NF International is a trusted Bangladesh garment manufacturer and textile buying house exporting denim, cargo pants, shirts, knitwear, and outerwear worldwide. Quality, On-Time Delivery, Competitive Price."
+  title={SITE.seo.homeTitle}
+  description={SITE.seo.homeDescription}
 >
   <!-- 1. HERO SECTION (Extice Home-4 Inspired) -->
   <section class="relative bg-brand-dark text-white overflow-hidden">
@@ -42,71 +45,69 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Copy -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-sm bg-white/10 border border-white/15 text-xs uppercase tracking-widest text-brand-amber font-medium">
-            <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
-            Dhaka, Bangladesh &bull; Global Apparel Buying House
+          <div data-anim="down" class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-sm bg-white/10 border border-white/15 text-xs uppercase tracking-widest text-brand-amber font-medium">
+            <span class="w-2 h-2 rounded-full bg-brand-amber animate-pulse"></span>
+            {H.hero.badge}
           </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] text-white">
-            Your Trusted Garment <span class="text-brand-amber">Manufacturing</span> &amp; Sourcing Partner
+          <h1 data-split data-delay="0.15" class="font-display text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] text-white">
+            {H.hero.titleBefore} <span class="text-brand-amber">{H.hero.highlight}</span> {H.hero.titleAfter}
           </h1>
 
-          <p class="text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
-            NF International connects global fashion brands, wholesalers, and retailers with audited Bangladeshi production lines—delivering export-grade denim, cargo trousers, woven shirts, knitwear, and outerwear with <strong class="text-white font-medium">Quality, On-Time Delivery &amp; Competitive Pricing</strong>.
+          <p data-anim="up" data-delay="0.5" class="text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
+            {H.hero.description} <strong class="text-white font-medium">{H.hero.emphasis}</strong>.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
+          <div data-anim="up" data-delay="0.65" class="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href={url('/products/')}
+              data-magnetic
+              href={url(H.hero.primaryCta.href)}
               class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-7 py-3.5 rounded-sm transition-colors"
             >
-              Explore Our Products
+              {H.hero.primaryCta.label}
               <ArrowUpRight class="w-4 h-4" />
             </a>
             <a
-              href={url('/contact/#rfq-form')}
+              data-magnetic
+              href={url(H.hero.secondaryCta.href)}
               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-7 py-3.5 rounded-sm transition-colors"
             >
-              Send Buyer Inquiry
+              {H.hero.secondaryCta.label}
             </a>
           </div>
 
           <!-- Trust Badges Row -->
-          <div class="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-white/80">
-            <div class="flex items-center gap-2">
-              <ShieldCheck class="w-4 h-4 text-brand-amber shrink-0" />
-              <span>AQL 2.5 Inspected</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <Clock class="w-4 h-4 text-brand-amber shrink-0" />
-              <span>On-Time Shipment</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <Layers class="w-4 h-4 text-brand-amber shrink-0" />
-              <span>MOQ from 300 pcs</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <Globe class="w-4 h-4 text-brand-amber shrink-0" />
-              <span>FOB Chattogram / Air</span>
-            </div>
+          <div data-stagger class="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-white/80">
+            {
+              H.hero.trustBadges.map((b) => {
+                const Icon = badgeIcons[b.icon as keyof typeof badgeIcons] ?? ShieldCheck;
+                return (
+                  <div class="flex items-center gap-2">
+                    <Icon class="w-4 h-4 text-brand-amber shrink-0" />
+                    <span>{b.label}</span>
+                  </div>
+                );
+              })
+            }
           </div>
         </div>
 
         <!-- Right Visual Showcase Collage -->
         <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-          <div class="col-span-2 relative rounded-sm overflow-hidden border border-white/15 aspect-[16/10] bg-brand-charcoal">
+          <div data-anim="clip" data-delay="0.3" class="col-span-2 relative rounded-sm overflow-hidden border border-white/15 aspect-[16/10] bg-brand-charcoal">
             <Image
               src={heroMain}
               alt="Ladies light-wash denim overshirt manufactured by NF International"
+              data-parallax="0.08"
               class="w-full h-full object-cover"
               widths={[400, 800]}
             />
-            <div class="absolute bottom-3 left-3 bg-brand-dark/90 backdrop-blur-xs px-3 py-1.5 rounded-sm border border-white/10 text-xs">
-              <span class="text-brand-amber font-semibold">Denim &amp; Woven</span>
-              <span class="text-white/80 ml-2">FOB $5.40 – $9.80</span>
+            <div data-float class="absolute bottom-3 left-3 bg-brand-dark/90 backdrop-blur-xs px-3 py-1.5 rounded-sm border border-white/10 text-xs">
+              <span class="text-brand-amber font-semibold">{H.hero.mainImageTag.title}</span>
+              <span class="text-white/80 ml-2">{H.hero.mainImageTag.detail}</span>
             </div>
           </div>
-          <div class="relative rounded-sm overflow-hidden border border-white/15 aspect-square bg-brand-charcoal">
+          <div data-anim="zoom" data-delay="0.55" class="relative rounded-sm overflow-hidden border border-white/15 aspect-square bg-brand-charcoal">
             <Image
               src={heroSecondary}
               alt="Men's brushed flannel plaid shirt export program"
@@ -114,7 +115,7 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
               widths={[300, 500]}
             />
           </div>
-          <div class="relative rounded-sm overflow-hidden border border-white/15 aspect-square bg-brand-charcoal">
+          <div data-anim="zoom" data-delay="0.7" class="relative rounded-sm overflow-hidden border border-white/15 aspect-square bg-brand-charcoal">
             <Image
               src={heroTertiary}
               alt="Kids olive twill cargo trousers export quality"
@@ -132,7 +133,7 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Image + Experience Badge -->
-        <div class="lg:col-span-5 relative">
+        <div data-anim="right" class="lg:col-span-5 relative">
           <div class="rounded-sm overflow-hidden border border-brand-border aspect-[4/3] bg-brand-surface">
             <Image
               src={aboutImg}
@@ -141,26 +142,26 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
               widths={[400, 800]}
             />
           </div>
-          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 bg-brand-amber text-brand-charcoal p-5 rounded-sm shadow-lg max-w-[220px]">
-            <p class="font-display text-4xl leading-none">12+ Years</p>
+          <div data-float class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 bg-brand-amber text-brand-charcoal p-5 rounded-sm shadow-lg max-w-[220px]">
+            <p class="font-display text-4xl leading-none">{H.about.badgeValue}</p>
             <p class="text-xs font-semibold uppercase tracking-wider mt-1.5">
-              Bangladesh RMG &amp; Buying House Excellence
+              {H.about.badgeLabel}
             </p>
           </div>
         </div>
 
         <!-- Right Content -->
-        <div class="lg:col-span-7 space-y-6">
-          <span class="section-kicker">About NF International</span>
-          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal leading-tight">
-            The Best Sourcing Solution for Global Apparel Buyers
+        <div data-anim="left" class="lg:col-span-7 space-y-6">
+          <span class="section-kicker">{H.about.kicker}</span>
+          <h2 data-split class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal leading-tight">
+            {H.about.title}
           </h2>
           <p class="text-brand-text leading-relaxed">
             {COMPANY.aboutSummary}
           </p>
 
           <!-- 5 Why Choose Us Pillars -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             {
               COMPANY.whyChooseUs.map((item) => (
                 <div class="flex items-start gap-3 p-3.5 rounded-sm bg-brand-surface border border-brand-border">
@@ -179,7 +180,7 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
               href={url('/about/')}
               class="inline-flex items-center gap-2 text-sm font-semibold text-brand-charcoal hover:text-brand-amber-hover border-b-2 border-brand-amber pb-1 transition-colors"
             >
-              Learn More About Our Company
+              {H.about.linkLabel}
               <ArrowUpRight class="w-4 h-4" />
             </a>
           </div>
@@ -191,23 +192,23 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
   <!-- 3. OUR SERVICES SECTION (Extice Services-02 Style) -->
   <section class="py-20 lg:py-24 bg-brand-surface border-y border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div data-anim="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl">
-          <span class="section-kicker">What We Do</span>
+          <span class="section-kicker">{H.services.kicker}</span>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal mt-2">
-            Find the Perfect Solution with Our Services
+            {H.services.title}
           </h2>
         </div>
         <a
           href={url('/services/')}
           class="inline-flex items-center gap-2 text-sm font-semibold text-brand-charcoal hover:text-brand-amber-hover shrink-0"
         >
-          View All Services
+          {H.services.linkLabel}
           <ArrowUpRight class="w-4 h-4" />
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {
           SERVICES.map((service) => (
             <article class="group bg-white border border-brand-border rounded-sm overflow-hidden hover:border-brand-amber transition-all duration-300 flex flex-col">
@@ -233,7 +234,7 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
                   href={url(`/services/${service.slug}/`)}
                   class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-charcoal group-hover:text-brand-amber-hover"
                 >
-                  Service Details
+                  {H.services.cardLinkLabel}
                   <ArrowUpRight class="w-4 h-4" />
                 </a>
               </div>
@@ -247,11 +248,11 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
   <!-- 4. STATS / CAPACITY BAND -->
   <section class="py-16 bg-brand-charcoal text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left">
+      <div data-stagger class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left">
         {
           COMPANY.stats.map((stat) => (
             <div class="border-l-2 border-brand-amber pl-5">
-              <p class="font-display text-4xl sm:text-5xl text-brand-amber">{stat.value}</p>
+              <p data-count class="font-display text-4xl sm:text-5xl text-brand-amber">{stat.value}</p>
               <p class="text-sm text-white/80 mt-1.5 font-medium">{stat.label}</p>
             </div>
           ))
@@ -263,23 +264,23 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
   <!-- 5. FEATURED PRODUCTS SHOWCASE -->
   <section class="py-20 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div data-anim="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl">
-          <span class="section-kicker">Export Product Catalog</span>
+          <span class="section-kicker">{H.products.kicker}</span>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal mt-2">
-            Explore Our Diverse Apparel &amp; Denim Programs
+            {H.products.title}
           </h2>
         </div>
         <a
           href={url('/products/')}
           class="inline-flex items-center gap-2 bg-brand-charcoal hover:bg-black text-white font-semibold text-sm px-5 py-3 rounded-sm transition-colors shrink-0"
         >
-          Browse All Products
+          {H.products.linkLabel}
           <ArrowUpRight class="w-4 h-4" />
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {
           featuredProducts.map((product) => (
             <article class="group border border-brand-border rounded-sm overflow-hidden bg-white hover:shadow-md transition-all duration-300 flex flex-col">
@@ -319,7 +320,7 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
                   href={url(`/products/${product.slug}/`)}
                   class="mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-brand-surface hover:bg-brand-amber text-brand-charcoal font-semibold text-xs uppercase tracking-wider py-2.5 rounded-sm border border-brand-border transition-colors"
                 >
-                  View Specs &amp; Inquire
+                  {H.products.cardLinkLabel}
                   <ArrowUpRight class="w-4 h-4" />
                 </a>
               </div>
@@ -333,14 +334,14 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
   <!-- 6. 4-STEP SOURCING PROCESS -->
   <section class="py-20 lg:py-24 bg-brand-surface border-y border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="section-kicker">How We Work</span>
+      <div data-anim="up" class="text-center max-w-2xl mx-auto mb-14">
+        <span class="section-kicker">{H.process.kicker}</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal mt-2">
-          Textiles Process for Exceptional Results
+          {H.process.title}
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {
           COMPANY.processSteps.map((step) => (
             <div class="bg-white border border-brand-border rounded-sm p-6 relative">
@@ -359,14 +360,14 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
       <!-- Testimonials -->
       <div>
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="section-kicker">Global Buyer Trust</span>
+        <div data-anim="up" class="text-center max-w-2xl mx-auto mb-12">
+          <span class="section-kicker">{H.testimonials.kicker}</span>
           <h2 class="font-display text-3xl sm:text-4xl text-brand-charcoal mt-2">
-            Why International Buyers Choose NF International
+            {H.testimonials.title}
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-stagger class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {
             COMPANY.testimonials.map((t) => (
               <div class="bg-brand-surface border border-brand-border rounded-sm p-6 flex flex-col justify-between">
@@ -386,19 +387,19 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
 
       <!-- Leadership Preview -->
       <div>
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div data-anim="up" class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <span class="section-kicker">Our Leadership</span>
+            <span class="section-kicker">{H.leadership.kicker}</span>
             <h2 class="font-display text-3xl sm:text-4xl text-brand-charcoal mt-2">
-              Meet Our Merchandising &amp; QA Leaders
+              {H.leadership.title}
             </h2>
           </div>
           <a href={url('/team/')} class="text-sm font-semibold text-brand-charcoal hover:text-brand-amber-hover inline-flex items-center gap-1.5">
-            View Full Team <ArrowUpRight class="w-4 h-4" />
+            {H.leadership.linkLabel} <ArrowUpRight class="w-4 h-4" />
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-stagger class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {
             leadershipPreview.map((member) => (
               <div class="border border-brand-border rounded-sm p-6 bg-white flex items-start gap-4">
@@ -423,33 +424,35 @@ const leadershipPreview = TEAM_MEMBERS.slice(0, 3);
   <!-- 8. HIGH-CONVERTING BUYER CTA BANNER -->
   <section class="bg-brand-amber text-brand-charcoal py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
-      <div class="max-w-2xl text-center lg:text-left">
+      <div data-anim="right" class="max-w-2xl text-center lg:text-left">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-charcoal/80">
-          Ready to Source from Bangladesh?
+          {H.cta.kicker}
         </span>
         <h2 class="font-display text-3xl sm:text-4xl mt-1.5">
-          Get a Competitive FOB Quote Within 48 Hours
+          {H.cta.title}
         </h2>
         <p class="text-sm text-brand-charcoal/85 mt-2">
-          Send your tech pack, reference photos, or target quantity. Our Dhaka merchandising desk responds same-day.
+          {H.cta.text}
         </p>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+      <div data-anim="left" class="flex flex-wrap items-center justify-center gap-3 shrink-0">
         <a
+          data-magnetic
           href={url('/contact/#rfq-form')}
           class="inline-flex items-center gap-2 bg-brand-charcoal hover:bg-black text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
         >
-          Request Buyer Quote
+          {H.cta.primaryLabel}
           <ArrowUpRight class="w-4 h-4" />
         </a>
         <a
+          data-magnetic
           href={COMPANY.whatsappPrimary}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 bg-white hover:bg-brand-surface text-brand-charcoal font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
         >
           <MessageCircle class="w-4 h-4 text-[#25D366]" />
-          WhatsApp: {COMPANY.phones[0].display}
+          {H.cta.whatsappLabel} {COMPANY.phones[0].display}
         </a>
       </div>
     </div>

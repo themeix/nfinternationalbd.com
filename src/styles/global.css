@@ -40,3 +40,22 @@
   letter-spacing: 0.12em;
   color: var(--color-brand-amber);
 }
+
+/* ── Animation initial states (only while GSAP is going to run) ───────── */
+html.anim-ready [data-anim],
+html.anim-ready [data-stagger] > * {
+  opacity: 0;
+}
+html.anim-ready [data-split] {
+  visibility: hidden;
+}
+/* Safety net: if scripts never run, reveal everything after 4s. */
+html.anim-ready:not(.anim-running) [data-anim],
+html.anim-ready:not(.anim-running) [data-stagger] > *,
+html.anim-ready:not(.anim-running) [data-split] {
+  animation: anim-failsafe 0.01s 4s forwards;
+}
+@keyframes anim-failsafe {
+  to { opacity: 1; visibility: visible; }
+}
+[data-magnetic] { will-change: transform; }

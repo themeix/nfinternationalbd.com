@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { COMPANY } from '../data/company';
+import { SITE } from '../data/site';
 import { MessageCircle } from '@lucide/astro';
 
 interface Props {
@@ -19,7 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://nfintern
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class={SITE.animations.enabled ? 'anim-ready' : ''}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,8 +41,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://nfintern
       href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      // Drop the "hidden until animated" state immediately for reduced-motion visitors (no flash, no jank).
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('anim-ready');
+    </script>
   </head>
   <body class="min-h-screen flex flex-col bg-white text-brand-text antialiased selection:bg-brand-amber selection:text-brand-charcoal">
+    <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-brand-amber origin-left scale-x-0 pointer-events-none" aria-hidden="true"></div>
     <Header />
     <main class="flex-1">
       <slot />
@@ -50,14 +56,23 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://nfintern
 
     <!-- Floating WhatsApp Buyer Concierge -->
     <a
-      href={`${COMPANY.whatsappPrimary}?text=${encodeURIComponent('Hello NF International, I would like to inquire about garment manufacturing / sourcing.')}`}
+      href={`${COMPANY.whatsappPrimary}?text=${encodeURIComponent(SITE.whatsapp.prefilledMessage)}`}
       target="_blank"
       rel="noopener noreferrer"
       class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg transition-transform hover:scale-105"
+      data-anim="zoom"
+      data-delay="1.2"
       aria-label="Chat with NF International on WhatsApp"
     >
       <MessageCircle class="w-5 h-5" />
-      <span class="hidden sm:inline">WhatsApp Buyer Desk</span>
+      <span class="hidden sm:inline">{SITE.whatsapp.floatingLabel}</span>
     </a>
+    <script define:vars={{ animCfg: SITE.animations }}>
+      window.__ANIM_CFG__ = animCfg;
+    </script>
+    <script>
+      import { initAnimations } from '../scripts/animations';
+      initAnimations((window as any).__ANIM_CFG__);
+    </script>
   </body>
 </html>

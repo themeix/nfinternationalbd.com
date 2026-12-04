@@ -20,7 +20,7 @@ import { ArrowUpRight, CheckCircle2, MessageCircle } from '@lucide/astro';
 
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-14">
+      <div data-anim="up" class="max-w-2xl mb-14">
         <span class="section-kicker">End-to-End Capabilities</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-charcoal mt-2">
           Find the Perfect Material &amp; Production Partner
@@ -30,7 +30,7 @@ import { ArrowUpRight, CheckCircle2, MessageCircle } from '@lucide/astro';
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {
           SERVICES.map((service) => (
             <article class="group border border-brand-border rounded-sm overflow-hidden bg-white hover:border-brand-amber transition-all duration-300 flex flex-col">

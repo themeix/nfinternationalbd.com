@@ -36,7 +36,7 @@ import aboutDetailImg from '../assets/products/mens-chino-trousers-lineup.jpg';
             Headquartered in Uttara, Dhaka—the nerve center of Bangladesh’s Ready-Made Garment (RMG) export ecosystem—we bridge international buyers with specialized woven, denim, knitwear, and outerwear production units. Whether you need 300 pieces per colorway for a capsule drop or 50,000+ units for seasonal retail distribution, our team manages every milestone with transparency.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             {
               COMPANY.whyChooseUs.map((item) => (
                 <div class="flex items-center gap-2.5 text-sm font-medium text-brand-charcoal">
@@ -80,7 +80,7 @@ import aboutDetailImg from '../assets/products/mens-chino-trousers-lineup.jpg';
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {
           COMPANY.processSteps.map((step) => (
             <div class="bg-white border border-brand-border rounded-sm p-6">
@@ -104,7 +104,7 @@ import aboutDetailImg from '../assets/products/mens-chino-trousers-lineup.jpg';
             Export-Ready Quality &amp; Ethical Factory Standards
           </h2>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
+        <div data-stagger class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
           {
             COMPANY.certifications.map((cert) => (
               <div class="bg-white/5 border border-white/10 rounded-sm p-4">
@@ -138,7 +138,7 @@ import aboutDetailImg from '../assets/products/mens-chino-trousers-lineup.jpg';
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div data-stagger class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {
           TEAM_MEMBERS.slice(0, 3).map((m) => (
             <div class="border border-brand-border rounded-sm p-6 bg-brand-surface/50">

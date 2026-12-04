@@ -6,14 +6,8 @@ import { Phone, Mail, MapPin, Menu, X, ArrowUpRight } from '@lucide/astro';
 
 const currentPath = Astro.url.pathname;
 
-const navLinks = [
-  { label: 'Home', href: url('/') },
-  { label: 'About', href: url('/about/') },
-  { label: 'Services', href: url('/services/') },
-  { label: 'Products', href: url('/products/') },
-  { label: 'Team', href: url('/team/') },
-  { label: 'Contact', href: url('/contact/') },
-];
+import { SITE } from '../data/site';
+const navLinks = SITE.nav.map((l) => ({ label: l.label, href: url(l.href) }));
 
 function isActive(href: string) {
   if (href === url('/')) return currentPath === url('/') || currentPath === url('/').replace(/\/$/, '');
@@ -39,7 +33,7 @@ function isActive(href: string) {
         </a>
       </div>
       <div class="flex items-center gap-5">
-        <span class="text-white/60">Quality • On-Time Delivery • Competitive Price</span>
+        <span class="text-white/60">{SITE.header.topStripTagline}</span>
         <a
           href={COMPANY.whatsappPrimary}
           target="_blank"
@@ -80,7 +74,7 @@ function isActive(href: string) {
         href={url('/contact/#rfq-form')}
         class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amber-hover text-brand-charcoal font-semibold text-sm px-5 py-2.5 rounded-sm transition-all duration-200 shadow-xs"
       >
-        Request Quote
+        {SITE.header.quoteButton}
         <ArrowUpRight class="w-4 h-4" />
       </a>
     </div>
@@ -147,7 +141,7 @@ function isActive(href: string) {
         href={url('/contact/#rfq-form')}
         class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-brand-amber text-brand-charcoal font-semibold py-3 rounded-sm"
       >
-        Request Buyer Quote
+        {SITE.header.mobileQuoteButton}
         <ArrowUpRight class="w-4 h-4" />
       </a>
     </div>
